@@ -5,7 +5,7 @@
 
 constexpr int TRIG = 5, ECHO = 4;
 constexpr float D0 = 30.0f, D100 = 5.0f; // cm, sesuaikan
-static_assert(D0 > D100, "Jarak kosong harus lebih besar dari jarak penuh");
+static_assert(D0 > D100, "Jarak saat kosong harus lebih besar dari saat jarak penuh");
 #if defined(MODE_TUGAS) || defined(MODE_ARUS)
 #include <esp_arduino_version.h>
 static_assert(ESP_ARDUINO_VERSION_MAJOR == 3, "Gunakan Arduino-ESP32 Core 3.x");
@@ -200,7 +200,7 @@ void loop()
   {
     if (!mulai && millis() - terakhir >= 3000)
     {
-      Serial.println("Mode akurasi siap. Ketik jarak (5, 10, 15, 20, 30) atau r.");
+      Serial.println("Mode akurasi siap. Masukkan jarak (5, 10, 15, 20, 30) atau r.");
       terakhir = millis();
     }
     delay(5);
@@ -219,7 +219,7 @@ void loop()
   if (c == '\r' || c == '\n')
   {
     if (puluhan)
-      Serial.println("Jarak belum lengkap. Ketik ulang angka.");
+      Serial.println("Jarak belum lengkap. Masukkan ulang angka.");
     puluhan = 0;
     return;
   }
