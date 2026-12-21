@@ -370,3 +370,24 @@ void loop()
   esp_deep_sleep_start();
 #endif
 }
+
+#else
+void loop()
+{
+  float d = bacaJarak();
+  if (d == 0)
+  {
+    Serial.println("Tidak ada ECHO. Cek VCC, GND, TRIG, ECHO dan target.");
+  }
+  else if (d < 2 || d > 400)
+  {
+    Serial.println("Jarak di luar rentang sensor.");
+  }
+  else
+  {
+    float h = constrain(D0 - d, 0.0f, D0 - D100);
+    Serial.printf("Jarak %.1f cm | Level %.1f%%\n", d, 100 * h / (D0 - D100));
+  }
+  delay(500); // Uji saja, tanpa sleep agar USB tetap aktif
+}
+#endif
