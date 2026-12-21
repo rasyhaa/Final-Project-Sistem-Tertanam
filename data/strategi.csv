@@ -1,0 +1,4 @@
+model,aktif_s,light_s,deep_s,arus_mA,daya_mW,hemat_persen
+tanpa_sleep,122.00,0.00,0.00,21.650000,109.5490,0.000
+deep_saja,2.00,0.00,120.00,4.043443,20.4598,81.324
+tugas,1.76,0.24,120.00,4.008623,20.2836,81.484
