@@ -11,6 +11,40 @@
 
 Proyek ini merancang sistem monitoring level air tandon menggunakan sensor ultrasonik HC-SR04. Sistem mengukur jarak permukaan air dari durasi pulsa ECHO yang diukur oleh ESP32-C3, lalu mengolahnya untuk memperkirakan ketinggian dan level air. Project ini juga menerapkan konfigurasi GPIO, pembangkitan pulsa Trigger, pengukuran pulsa ECHO, dan pemanfaatan timer.
 
+## Struktur Proyek
+
+```text
+Final-Project-Sistem-Tertanam/
+├── src/
+│   └── main.cpp              # Pembacaan HC-SR04, perhitungan level, timer, dan mode tidur
+├── platformio.ini            # Konfigurasi papan, USB, dan mode pengujian
+├── monitor/
+│   └── filter_csv_c3.py      # Memilah keluaran serial dan menyimpan data ke CSV
+├── scripts/
+│   ├── monitor_c3.py         # Menyambungkan kembali monitor USB setelah deep sleep
+│   ├── rekap.py              # Membuat tabel LaTeX dari hasil uji akurasi
+│   ├── strategi.py           # Menghitung konsumsi daya tiga strategi
+│   ├── upload_c3.py          # Memilih port USB ESP32-C3 saat upload di Linux
+│   └── esptool_click.py      # Menangani kompatibilitas esptool dengan Click
+├── data/
+│   ├── README.md             # Panduan pencatatan data pengujian
+│   ├── pengukuran.csv        # Arus dan durasi tiap fase untuk perhitungan
+│   ├── siklus.csv            # Hasil pengukuran dan waktu tiap siklus
+│   └── strategi.csv          # Hasil perbandingan tiga strategi
+├── tests/
+│   ├── test_csv.py           # Pengujian pencatatan CSV
+│   └── test_monitor.py       # Pengujian monitor serial
+├── .vscode/
+│   └── extensions.json       # Rekomendasi ekstensi VS Code
+├── TandonC3.code-workspace   # Ruang kerja VS Code
+├── .gitignore                # Daftar berkas yang diabaikan Git
+└── README.md                 # Panduan proyek
+```
+
+Untuk menjalankan program final, pilih mode `tugas` di [platformio.ini](platformio.ini). Mode bawaan `uji` digunakan untuk pemeriksaan awal sensor. Pengaturan pin dan batas jarak ada di [src/main.cpp](src/main.cpp).
+
+Saat pengujian akurasi, monitor membuat `data/akurasi.csv` ketika hasil pertama berhasil disimpan. Lihat [panduan data pengujian](data/README.md) untuk penjelasan berkas CSV.
+
 ## Alat dan Bahan
 
 | No. | Komponen | Jumlah | Keterangan |
